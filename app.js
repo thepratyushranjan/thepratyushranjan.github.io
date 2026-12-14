@@ -50,6 +50,26 @@
   });
   if (tabs.length) showCase(tabs[0]);
 
+  /* ---------- Project filters ---------- */
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  var pCards = document.querySelectorAll("#projects [data-cats]");
+  var countEl = document.getElementById("filter-count");
+  function applyFilter(f) {
+    var shown = 0;
+    pCards.forEach(function (c) {
+      var ok = f === "all" || (" " + c.dataset.cats + " ").indexOf(" " + f + " ") !== -1;
+      c.hidden = !ok;
+      if (ok) { shown++; c.classList.add("in"); }
+    });
+    document.querySelectorAll("#projects .sub-head").forEach(function (h) {
+      var grid = h.nextElementSibling;
+      h.hidden = grid && !grid.querySelector("[data-cats]:not([hidden])");
+    });
+    chips.forEach(function (ch) { ch.setAttribute("aria-pressed", ch.dataset.filter === f ? "true" : "false"); });
+    if (countEl) countEl.textContent = f === "all" ? "" : shown + " matching";
+  }
+  chips.forEach(function (ch) { ch.addEventListener("click", function () { applyFilter(ch.dataset.filter); }); });
+
   /* ---------- Experience trace ---------- */
   // Dates are "YYYY-MM"; end: null means the span is still running.
   var spans = [

@@ -231,6 +231,12 @@ engineer.<span class="tok-f">build</span>(
             <td class="ctx">CommerceTwinAI</td>
           </tr>
           <tr>
+            <td>RAG context recall (Ragas, hybrid vs vector-only)</td>
+            <td class="score">1.00</td>
+            <td class="bar-col"><div class="bar"><i data-w="100"></i></div></td>
+            <td class="ctx">Hybrid GraphRAG (vs 0.875)</td>
+          </tr>
+          <tr>
             <td>Clouds with LLM deployments</td>
             <td class="score">3</td>
             <td class="bar-col"><div class="bar"><i data-w="75"></i></div></td>
@@ -574,32 +580,143 @@ engineer.<span class="tok-f">build</span>(
   <div class="wrap">
     <div class="section-head reveal">
       <h2><span class="idx">06</span>Projects</h2>
-      <p>Independent builds exploring retrieval and agents.</p>
+      <p>28 public projects on <a href="https://github.com/thepratyushranjan?tab=repositories" target="_blank" rel="noopener">GitHub</a>, from agents and RAG to full-stack apps.</p>
     </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents</button>
+      <button class="chip" type="button" data-filter="rag" aria-pressed="false">RAG</button>
+      <button class="chip" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+      <button class="chip" type="button" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+      <span class="filter-count mono" id="filter-count"></span>
+    </div>
+
+    <h3 class="sub-head">Featured</h3>
     <div class="projects">
-      <article class="card project reveal">
-        <span class="kind">rag · evaluation</span>
-        <h3>AskDoc &ndash; RAG Document Q&amp;A</h3>
-        <p>Document Q&amp;A with hybrid retrieval and answers grounded in cited source pages.</p>
-        <ul>
-          <li>Async ingestion (Celery + Redis) with semantic chunking and per-chunk metadata.</li>
-          <li>Hybrid BM25 + FAISS retrieval with cross-encoder reranking and query rewriting.</li>
-          <li>Evaluation harness (recall@k, MRR) to compare chunking and reranking setups.</li>
-        </ul>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">Gemini</span></div>
+      <article class="card project reveal" data-cats="ai rag">
+        <div class="p-top"><span class="kind">rag · knowledge graph · evals</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/hybrid-graphrag" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a><a class="p-link accent" href="https://drive.google.com/file/d/1pOXXcfG1gwwSWge_hQsNTBh6YWCwmKJn/view?usp=sharing" target="_blank" rel="noopener">Demo video &rarr;</a></span></div>
+        <h3>Hybrid GraphRAG</h3>
+        <p>Ask questions about documents and get cited answers from two retrievers at once: vectors in Qdrant and a knowledge graph in Neo4j.</p>
+        <ul><li>Vector + graph search merged with <strong>Reciprocal Rank Fusion</strong> and a multilingual cross-encoder reranker.</li><li>Multilingual (English, Hindi, Hinglish) with OCR for scanned PDFs; citations as [C#] text and [G#] graph facts.</li><li><strong>Ragas evaluation</strong>: hybrid mode reached context recall 1.00 vs 0.875 for vector-only, answering 8/8 questions.</li><li>Switchable LLMs (OpenAI, Gemini, local Ollama); FastAPI + Streamlit, fully Dockerized.</li></ul>
+        <div class="tags"><span class="tag">Qdrant</span><span class="tag">Neo4j</span><span class="tag">FastAPI</span><span class="tag">Ragas</span><span class="tag">Ollama</span><span class="tag">Docker</span></div>
       </article>
-      <article class="card project reveal">
-        <span class="kind">agents · multimodal</span>
-        <h3>CommerceTwinAI &ndash; Agentic SEO Pipeline</h3>
-        <p>An agentic pipeline that generates SEO content from product data and images.</p>
-        <ul>
-          <li>ReAct agent with tool calling: SQLite lookup, ChromaDB search, and escalation.</li>
-          <li>Gemini Vision with Pydantic for structured extraction from product images.</li>
-          <li>Cut pipeline latency by <strong>50%</strong>.</li>
-        </ul>
-        <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Gemini Vision</span><span class="tag">Pydantic</span></div>
+      <article class="card project reveal" data-cats="ai backend">
+        <div class="p-top"><span class="kind">llmops · benchmarking</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/llm-load-testing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a></span></div>
+        <h3>LLM Load Testing</h3>
+        <p>A load-testing and benchmarking framework for vision LLM endpoints served by vLLM, measuring throughput, latency, and scalability.</p>
+        <ul><li>Distributed pipeline: scheduler → <strong>Redis Streams</strong> queue → workers → ClickHouse writer, with Grafana dashboards.</li><li>Load profiles (baseline, ramp, spike) and a CLI for p50/p95 latency, <strong>TTFT</strong>, errors, and schema validity.</li><li>Works with any OpenAI-compatible server: vLLM, local Ollama, or a built-in mock.</li></ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Redis Streams</span><span class="tag">ClickHouse</span><span class="tag">Grafana</span><span class="tag">vLLM</span><span class="tag">Docker Compose</span></div>
+      </article>
+      <article class="card project reveal" data-cats="ai">
+        <div class="p-top"><span class="kind">multi-agent · automation</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/ai_digest_adk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a></span></div>
+        <h3>AI Digest Agents</h3>
+        <p>Five Google ADK agents that collect, filter, and curate the top 10 AI and tech stories every day, then email the digest.</p>
+        <ul><li>Sequential, <strong>Parallel</strong>, and <strong>Loop</strong> agents: RSS + parallel Gemini web search, filtering, top-10 selection.</li><li>A write-and-review loop where a reviewer agent approves or sends fixes before delivery.</li><li>Runs serverless on a daily <strong>GitHub Actions</strong> schedule.</li></ul>
+        <div class="tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">Multi-agent</span><span class="tag">GitHub Actions</span></div>
+      </article>
+      <article class="card project reveal" data-cats="ai rag backend">
+        <div class="p-top"><span class="kind">rag · structured extraction</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/askdoc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a></span></div>
+        <h3>AskDoc – Contract Intelligence</h3>
+        <p>A contract intelligence backend: upload PDF/DOCX contracts, extract structured metadata, ask grounded questions, and audit risky clauses.</p>
+        <ul><li>Async ingestion with <strong>Celery + Redis</strong> (monitored in Flower) keeps the API responsive under load.</li><li>Validated JSON extraction (parties, terms, liability caps) and a <strong>risk audit engine</strong> for risky clauses.</li><li>pgvector RAG with chunk citations and streaming answers; /metrics tracks token usage, latency, and failures.</li></ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Celery</span><span class="tag">Gemini</span><span class="tag">React</span></div>
+      </article>
+      <article class="card project reveal" data-cats="ai">
+        <div class="p-top"><span class="kind">agents · multimodal</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/CommerceTwinAI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a></span></div>
+        <h3>CommerceTwinAI</h3>
+        <p>An agentic e-commerce platform combining AI marketing content generation with an intelligent customer-support agent.</p>
+        <ul><li>Multimodal attribute extraction from product images into a structured JSON schema.</li><li>SEO copy and banner generation run in parallel; <strong>cut pipeline latency by 50%</strong>.</li><li>A LangGraph ReAct support agent with tools such as order-status lookup.</li></ul>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Gemini Vision</span><span class="tag">Pydantic</span><span class="tag">Streamlit</span></div>
+      </article>
+      <article class="card project reveal" data-cats="backend fullstack">
+        <div class="p-top"><span class="kind">full-stack · live demo</span><span class="p-links"><a class="p-link" href="https://github.com/thepratyushranjan/stockflow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a><a class="p-link accent" href="https://stockflow69.netlify.app/" target="_blank" rel="noopener">Live demo &rarr;</a></span></div>
+        <h3>StockFlow</h3>
+        <p>A full-stack inventory and order management system with automated stock tracking, order calculations, and validation.</p>
+        <ul><li>Three-tier architecture: React (Vite) → FastAPI → PostgreSQL, with SQLAlchemy and Alembic migrations.</li><li>Fully containerized with Docker Compose; deployed on Netlify and Render.</li><li>Interactive Swagger API docs and a published Docker Hub image.</li></ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">React</span><span class="tag">Docker</span></div>
       </article>
     </div>
+
+    <h3 class="sub-head">More AI &amp; backend projects</h3>
+    <div class="minis">
+      <a class="card mini reveal" data-cats="ai fullstack" href="https://github.com/thepratyushranjan/Agentic-Chatbot" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Agentic Chatbot + MongoDB MCP</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Chat with MongoDB in plain English through MCP tool calling.</span>
+        <span class="mini-stack">Next.js · ai-sdk · Gemini · MCP</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai backend" href="https://github.com/thepratyushranjan/MCP-Server" target="_blank" rel="noopener">
+        <span class="mini-head"><b>CloudTuner MCP Server</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">MCP server bridging AI clients like Cursor to a cost-intelligence chat API, over stdio and SSE.</span>
+        <span class="mini-stack">Python · MCP · SSE · uv</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai" href="https://github.com/thepratyushranjan/geo_ai" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Country Information Agent</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">LangGraph agent: intent extraction → REST Countries API → grounded answer.</span>
+        <span class="mini-stack">LangGraph · Gemini · Docker</span>
+      </a>
+      <a class="card mini reveal" data-cats="backend" href="https://github.com/thepratyushranjan/streamguard" target="_blank" rel="noopener">
+        <span class="mini-head"><b>StreamGuard</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Camera event processor that enriches, validates, and stores events in ClickHouse.</span>
+        <span class="mini-stack">FastAPI · Vector · ClickHouse · Docker</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai backend" href="https://github.com/thepratyushranjan/batch-engine" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Batch Engine</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Record management service with a Google ADK agent and CSV/Excel ingestion.</span>
+        <span class="mini-stack">FastAPI · Google ADK · MongoDB · Vertex AI</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai rag backend" href="https://github.com/thepratyushranjan/CloudEcho" target="_blank" rel="noopener">
+        <span class="mini-head"><b>CloudEcho</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Backend for document scraping and Q&amp;A over PostgreSQL with Gemini.</span>
+        <span class="mini-stack">Python · PostgreSQL · Gemini · Docker</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai backend" href="https://github.com/thepratyushranjan/Magic-AI" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Magic-AI</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">FastAPI service exposing an agent powered by Google GenAI.</span>
+        <span class="mini-stack">FastAPI · Google GenAI</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai fullstack" href="https://github.com/thepratyushranjan/ai-native-portfolio" target="_blank" rel="noopener">
+        <span class="mini-head"><b>AI-Native Portfolio</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Earlier conversational portfolio with a context-aware AI avatar.</span>
+        <span class="mini-stack">Next.js · OpenAI · Mistral · Vercel</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai backend" href="https://github.com/thepratyushranjan/Echolet" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Echolet</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Embeddable chatbot for websites and apps with a Python REST backend.</span>
+        <span class="mini-stack">Python · REST API · Alembic</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai rag backend" href="https://github.com/thepratyushranjan/GeneVerse" target="_blank" rel="noopener">
+        <span class="mini-head"><b>GeneVerse</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Data-research Q&amp;A over ingested documents.</span>
+        <span class="mini-stack">Django REST · LangChain · OpenAI · FAISS</span>
+      </a>
+      <a class="card mini reveal" data-cats="ai fullstack" href="https://github.com/thepratyushranjan/TextVisionary" target="_blank" rel="noopener">
+        <span class="mini-head"><b>TextVisionary</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">AI text-to-image generator with a Django backend.</span>
+        <span class="mini-stack">Django · AI image generation</span>
+      </a>
+      <a class="card mini reveal" data-cats="backend fullstack" href="https://github.com/thepratyushranjan/Echo-Assistant" target="_blank" rel="noopener">
+        <span class="mini-head"><b>Echo-Assistant</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span class="mini-desc">Assistant app with Google API integrations and JWT auth.</span>
+        <span class="mini-stack">Django REST · Google APIs · JWT</span>
+      </a>
+    </div>
+
+    <details class="early reveal">
+      <summary><span>Early work &amp; learning</span><span class="mono">10 repositories · 2022&ndash;2025</span></summary>
+      <ul class="early-list">
+          <li><a href="https://github.com/thepratyushranjan/BookRecomdation" target="_blank" rel="noopener">Book Recommendation</a><span>Community book discovery on the Google Books API</span><span class="mono">Django</span></li>
+          <li><a href="https://github.com/thepratyushranjan/BookStore" target="_blank" rel="noopener">BookStore</a><span>Browse and manage a book collection</span><span class="mono">Django</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Inventory" target="_blank" rel="noopener">Inventory</a><span>Warehouse and user management</span><span class="mono">Django · JavaScript</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Cracku" target="_blank" rel="noopener">Cracku</a><span>Django web app</span><span class="mono">Django</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Notes-App" target="_blank" rel="noopener">Notes App</a><span>Notes application</span><span class="mono">Python</span></li>
+          <li><a href="https://github.com/thepratyushranjan/MAC" target="_blank" rel="noopener">MAC</a><span>E-commerce site with cart and blog</span><span class="mono">Django · Bootstrap</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Netflix-clone" target="_blank" rel="noopener">Netflix Clone</a><span>Profiles, sections, and video playback</span><span class="mono">Django · Bootstrap</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Instagram-Clone" target="_blank" rel="noopener">Instagram Clone</a><span>UI clone</span><span class="mono">HTML · CSS</span></li>
+          <li><a href="https://github.com/thepratyushranjan/System-Design" target="_blank" rel="noopener">System Design</a><span>Notes on scalable system design</span><span class="mono">Notes</span></li>
+          <li><a href="https://github.com/thepratyushranjan/Python" target="_blank" rel="noopener">Python</a><span>Advanced Python, OOP, and DRF practice</span><span class="mono">Notes</span></li>
+      </ul>
+    </details>
   </div>
 </section>
 
