@@ -29,6 +29,27 @@
     revealEls.forEach(function (el) { el.classList.add("in"); fillBars(el); });
   }
 
+  /* ---------- Case study tabs ---------- */
+  var tabs = document.querySelectorAll(".case-tab");
+  function showCase(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) { panel.hidden = !on; if (on) panel.classList.add("in"); }
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { showCase(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); showCase(next);
+    });
+  });
+  if (tabs.length) showCase(tabs[0]);
+
   /* ---------- Experience trace ---------- */
   // Dates are "YYYY-MM"; end: null means the span is still running.
   var spans = [

@@ -354,3 +354,73 @@ section { scroll-margin-top: 80px; }
   .kv div { grid-template-columns: 100px 1fr; }
   .brand span { display: none; }
 }
+
+/* ---------- Enterprise case studies ---------- */
+.case-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.case-tab {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font: 600 14px var(--sans); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px;
+}
+.case-tab .mono { font-size: 12px; color: var(--faint); }
+.case-tab .tab-sub { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--faint); }
+.case-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.case-tab[aria-selected="true"] { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+.case-tab[aria-selected="true"] .mono { color: var(--accent); }
+
+.case-eyebrow { display: inline-block; font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.02em; }
+.case-top .sub { max-width: 620px; }
+
+.scope {
+  margin: 14px 22px 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2);
+}
+.scope div { padding: 10px 14px; border-right: 1px solid var(--border); }
+.scope div:last-child { border-right: 0; }
+.scope dt { font-family: var(--mono); font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.scope dd { margin: 3px 0 0; font-size: 13.5px; }
+
+.diagram-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 16px 22px 0; font-family: var(--mono); font-size: 12px; color: var(--faint);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.legend { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; }
+.legend .lg { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface-2); margin-left: 8px; }
+.legend .lg.hl { border-color: var(--accent); background: var(--accent-soft); }
+.legend .lg.store { border-style: dashed; }
+.legend .lg.dash { border: 0; border-top: 1.5px dashed var(--faint); height: 0; border-radius: 0; background: none; }
+
+.diagram svg { min-width: 860px; }
+.diagram .lane { fill: transparent; }
+.diagram .lane.alt { fill: var(--surface-2); opacity: 0.55; }
+.diagram .ll { fill: var(--faint); font: 500 10.5px var(--mono); letter-spacing: 0.06em; }
+.diagram .lane-div { stroke: var(--border); stroke-width: 1; }
+.diagram .box.side { fill: var(--surface); stroke: var(--ok); stroke-dasharray: 5 4; }
+
+.qualities-head {
+  padding: 18px 22px 10px; border-top: 1px solid var(--border);
+  font-family: var(--mono); font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.qualities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 22px 20px; }
+.quality { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+.quality .q-id { font-family: var(--mono); font-size: 11px; color: var(--ok); }
+.quality h5 { margin: 4px 0 4px; font-size: 14px; }
+.quality p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.quality p strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .scope { grid-template-columns: 1fr 1fr; }
+  .scope div:nth-child(2) { border-right: 0; }
+  .scope div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .qualities { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .scope { grid-template-columns: 1fr; margin-inline: 16px; }
+  .scope div { border-right: 0; border-bottom: 1px solid var(--border); }
+  .scope div:last-child { border-bottom: 0; }
+  .qualities { grid-template-columns: 1fr; padding-inline: 16px; }
+  .case-tab { flex: 1 1 100%; }
+}
+
+[hidden] { display: none !important; }
